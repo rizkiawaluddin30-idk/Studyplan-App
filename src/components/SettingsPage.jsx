@@ -18,7 +18,7 @@ export default function SettingsPage({ lang = 'en', onThemeChange, onLangChange,
   const t = getT(lang).settings;
   const fileInputRef = useRef(null);
   const [settings, setSettings] = useState(null);
-  const [term, setTerm] = useState({ term_name: '', term_start: '', term_weeks: 16 });
+  const [displayName, setDisplayName] = useState('');
   const [prefs, setPrefs] = useState({
     theme: 'light',
     language: lang,
@@ -36,11 +36,7 @@ export default function SettingsPage({ lang = 'en', onThemeChange, onLangChange,
   const loadSettings = async () => {
     const s = await api.settings();
     setSettings(s);
-    setTerm({
-      term_name: s.term_name || 'Semester Gasal 2026',
-      term_start: s.term_start || new Date().toISOString().slice(0, 10),
-      term_weeks: s.term_weeks || 16,
-    });
+    setDisplayName(s.display_name || '');
     setPrefs({
       theme: s.theme || 'light',
       language: s.language || lang,
@@ -86,12 +82,12 @@ export default function SettingsPage({ lang = 'en', onThemeChange, onLangChange,
     }
   };
 
-  const saveTerm = async (e) => {
+  const saveDisplayName = async (e) => {
     e.preventDefault();
     try {
-      await api.updateTerm(term);
+      await api.updateDisplayName(displayName);
       await onDataChanged?.();
-      flash('Academic term updated.');
+      flash(t.displayNameSaved);
     } catch (err) {
       setError(err.message);
     }
@@ -138,46 +134,22 @@ export default function SettingsPage({ lang = 'en', onThemeChange, onLangChange,
       {error && <p className="rounded-lg bg-high-bg px-4 py-2.5 text-xs text-high">{error}</p>}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Academic Term */}
+        {/* Display Name */}
         <Card className="flex flex-col gap-5 p-6">
           <div>
-            <h2 className="text-sm font-semibold text-ink">{t.termTitle}</h2>
-            <p className="mt-1 text-xs text-ink-3">{t.termSub}</p>
+            <h2 className="text-sm font-semibold text-ink">{t.displayNameTitle}</h2>
+            <p className="mt-1 text-xs text-ink-3">{t.displayNameSub}</p>
           </div>
-          <form onSubmit={saveTerm} className="flex flex-col gap-4">
+          <form onSubmit={saveDisplayName} className="flex flex-col gap-4">
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium text-ink">{t.termName}</span>
+              <span className="text-xs font-medium text-ink">{t.displayNameLabel}</span>
               <input
                 className={fieldCls}
-                value={term.term_name}
-                onChange={(e) => setTerm({ ...term, term_name: e.target.value })}
-                required
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                placeholder={t.displayNamePlaceholder}
               />
             </label>
-            <div className="grid grid-cols-2 gap-4">
-              <label className="flex flex-col gap-1.5">
-                <span className="text-xs font-medium text-ink">{t.termStart}</span>
-                <input
-                  type="date"
-                  className={fieldCls}
-                  value={term.term_start}
-                  onChange={(e) => setTerm({ ...term, term_start: e.target.value })}
-                  required
-                />
-              </label>
-              <label className="flex flex-col gap-1.5">
-                <span className="text-xs font-medium text-ink">{t.termWeeks}</span>
-                <input
-                  type="number"
-                  min={1}
-                  max={52}
-                  className={fieldCls}
-                  value={term.term_weeks}
-                  onChange={(e) => setTerm({ ...term, term_weeks: Number(e.target.value) })}
-                  required
-                />
-              </label>
-            </div>
             <div className="flex justify-end pt-1">
               <Button type="submit" size="sm">{t.save}</Button>
             </div>

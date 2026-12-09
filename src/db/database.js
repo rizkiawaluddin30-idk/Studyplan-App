@@ -11,6 +11,7 @@ db.version(1).stores({
 
 export const DEFAULT_SETTINGS = {
   key: 'app',
+  display_name: '',
   term_name: 'Semester Gasal 2026',
   term_start: new Date().toISOString().slice(0, 10),
   term_weeks: 16,

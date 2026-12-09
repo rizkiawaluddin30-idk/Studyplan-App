@@ -25,7 +25,7 @@ export function NavItem({ item, active, count, onClick }) {
   );
 }
 
-export default function Sidebar({ page, lang = 'en', open = false, onClose, onNavigate, counts, term }) {
+export default function Sidebar({ page, lang = 'en', open = false, onClose, onNavigate, counts }) {
   const t = getT(lang).nav;
   const labels = { dashboard: t.dashboard, tasks: t.tasks, calendar: t.calendar, subjects: t.subjects, statistics: t.statistics };
   const go = (key) => {
@@ -59,17 +59,6 @@ export default function Sidebar({ page, lang = 'en', open = false, onClose, onNa
       </div>
 
       <div className="flex flex-col gap-5">
-        {term && (
-          <div className="flex flex-col gap-2 rounded-lg border border-line bg-white p-3.5">
-            <div className="flex items-center gap-[7px]">
-              <img src={icons.graduationCap} alt="" className="size-4" />
-              <span className="text-xs text-ink">{term.name === 'Fall semester 2026' ? 'Semester Gasal 2026' : term.name}</span>
-            </div>
-            <p className="text-[11px] text-ink-3">
-              Week {term.week} of {term.weeks} · {counts.subjects} subjects
-            </p>
-          </div>
-        )}
         <p className="text-[11px] text-ink-3">{t.footer}</p>
       </div>
       </aside>

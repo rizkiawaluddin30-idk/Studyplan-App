@@ -44,7 +44,7 @@ export default function WeeklyProductivity({ weekly, week, lang = 'en', onWeek }
                   <div className={`w-[23px] rounded-t transition-all duration-500 ${color}`} style={{ height: h }} />
                 </div>
                 <span className={`text-[10px] ${d.isToday ? 'text-brand' : 'text-ink-3'}`}>{d.label}</span>
-                <span className="pointer-events-none absolute -top-6 rounded bg-ink px-1.5 py-0.5 text-[10px] whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="pointer-events-none absolute -top-6 rounded bg-ink px-1.5 py-0.5 text-[10px] font-medium whitespace-nowrap text-canvas shadow-sm opacity-0 transition-opacity group-hover:opacity-100">
                   {d.count} done
                 </span>
               </div>

@@ -169,7 +169,6 @@ export default function App() {
         onClose={() => setMobileMenu(false)}
         onNavigate={setPage}
         counts={{ active: s?.active ?? 0, subjects: data?.subjects.length ?? 0 }}
-        term={data?.term}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar
@@ -260,7 +259,7 @@ export default function App() {
           <main className="flex flex-col gap-6 p-4 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex flex-col gap-1.5">
-                <p className="text-xl font-semibold text-ink md:text-[26px]">{t.dashboard.greeting}.</p>
+                <p className="text-xl font-semibold text-ink md:text-[26px]">{t.dashboard.greeting}{data.displayName ? `, ${data.displayName}` : ''}.</p>
                 <p className="text-xs text-ink-2 md:text-[13px]">
                   {today} · {t.dashboard.dueLine(data.summary.dueSoon)}
                 </p>

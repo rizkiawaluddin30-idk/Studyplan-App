@@ -97,6 +97,7 @@ export const api = {
     );
 
     return {
+      displayName: settings.display_name || '',
       term: { name: settings.term_name || DEFAULT_SETTINGS.term_name, week: termWeek, weeks: termWeeks },
       subjects,
       summary: {
@@ -217,6 +218,7 @@ export const api = {
     await db.settings.put({
       ...current,
       key: 'app',
+      display_name: body.display_name !== undefined ? String(body.display_name).trim() : (current.display_name || ''),
       theme: body.theme || current.theme || 'light',
       language: body.language || current.language || 'en',
       date_format: body.date_format || current.date_format || 'MMM D, YYYY',
@@ -225,6 +227,16 @@ export const api = {
       default_sort: body.default_sort || current.default_sort || 'priority',
       notif_enabled: body.notif_enabled !== undefined ? Boolean(body.notif_enabled) : current.notif_enabled,
       notif_hours_before: body.notif_hours_before !== undefined ? Number(body.notif_hours_before) : current.notif_hours_before,
+    });
+    return { ok: true };
+  },
+
+  updateDisplayName: async (display_name) => {
+    const current = (await db.settings.get('app')) || { ...DEFAULT_SETTINGS };
+    await db.settings.put({
+      ...current,
+      key: 'app',
+      display_name: (display_name || '').trim(),
     });
     return { ok: true };
   },

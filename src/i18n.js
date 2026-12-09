@@ -101,6 +101,11 @@ export const TRANSLATIONS = {
     settings: {
       title: 'Settings',
       sub: 'Customize your local Studyplan workspace, notifications, and backups.',
+      displayNameTitle: 'Display Name',
+      displayNameSub: 'Optional name shown in your Dashboard greeting.',
+      displayNameLabel: 'Your Name (optional)',
+      displayNamePlaceholder: 'e.g. Rizki',
+      displayNameSaved: 'Display name saved.',
       termTitle: 'Academic Term',
       termSub: 'Configure your current semester timeline shown in the sidebar.',
       termName: 'Term Name',
@@ -231,6 +236,11 @@ export const TRANSLATIONS = {
     settings: {
       title: 'Pengaturan',
       sub: 'Sesuaikan ruang kerja lokal Studyplan, notifikasi, dan cadangan data.',
+      displayNameTitle: 'Nama Tampilan',
+      displayNameSub: 'Nama opsional yang ditampilkan di sapaan Dasbor.',
+      displayNameLabel: 'Nama Anda (opsional)',
+      displayNamePlaceholder: 'mis. Rizki',
+      displayNameSaved: 'Nama tampilan disimpan.',
       termTitle: 'Semester Akademik',
       termSub: 'Atur jadwal semester aktif yang ditampilkan di sidebar.',
       termName: 'Nama Semester',
