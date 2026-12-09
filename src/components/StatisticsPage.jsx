@@ -103,16 +103,16 @@ export default function StatisticsPage({ tasks, subjects, lang = 'en' }) {
   let offset = 0;
 
   return (
-    <main className="flex flex-col gap-6 p-8">
-      <div className="flex h-16 items-center justify-between">
+    <main className="flex flex-col gap-6 p-4 md:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <p className="text-[26px] font-semibold text-ink">{t.statsTitle}</p>
+          <p className="text-xl font-semibold text-ink md:text-[26px]">{t.statsTitle}</p>
           <p className="text-[13px] text-ink-2">{t.statsSub}</p>
         </div>
         <FilterSelect value={range} onChange={setRange} options={RANGE_OPTIONS} />
       </div>
 
-      <div className="flex gap-4">
+      <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
         <SummaryCard label={t.totalTasks} icon={icons.layers} value={stats.total} hint="in selected period" />
         <SummaryCard label={t.completedTasks} icon={icons.circleCheckMetric} value={stats.completed} hint={`${stats.rate}% done`} hintClass="text-done" />
         <SummaryCard label={t.completionRate} icon={icons.chartPie} value={`${stats.rate}%`} hint={`${stats.completed} of ${stats.total} tasks`} />

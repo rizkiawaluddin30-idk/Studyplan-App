@@ -77,16 +77,16 @@ export default function MyTasksPage({
   const todayLabel = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
   return (
-    <main className="flex flex-col gap-6 p-8">
-      <div className="flex h-16 items-center justify-between">
+    <main className="flex flex-col gap-6 p-4 md:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <p className="text-[26px] font-semibold text-ink">{t.tasksTitle}</p>
+          <p className="text-xl font-semibold text-ink md:text-[26px]">{t.tasksTitle}</p>
           <p className="text-[13px] text-ink-2">{t.tasksSub}</p>
         </div>
         <Button icon={icons.plus} onClick={onAdd}>{t.addTask}</Button>
       </div>
 
-      <div className="flex gap-4">
+      <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
         <SummaryCard
           label={t.allTasks}
           icon={icons.layers}
@@ -118,7 +118,7 @@ export default function MyTasksPage({
       <Card className="flex flex-col overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="flex h-9 w-[264px] items-center gap-[9px] rounded-lg border border-line bg-canvas px-3 focus-within:border-brand-line focus-within:ring-2 focus-within:ring-brand-soft">
+            <label className="flex h-9 w-full items-center gap-[9px] rounded-lg border border-line bg-canvas px-3 focus-within:border-brand-line focus-within:ring-2 focus-within:ring-brand-soft sm:w-[264px]">
               <img src={icons.search} alt="" className="size-4" />
               <input
                 value={search}
@@ -168,8 +168,8 @@ export default function MyTasksPage({
           </div>
         </div>
 
-        <div className="flex h-12 items-center justify-between border-t border-line px-5">
-          <div className="flex h-full items-center gap-7">
+        <div className="flex h-12 items-center justify-between gap-4 overflow-x-auto border-t border-line px-4 md:px-5">
+          <div className="flex h-full shrink-0 items-center gap-5 md:gap-7">
             {tabs.map((t) => {
               const active = status === t.key;
               return (
@@ -177,7 +177,7 @@ export default function MyTasksPage({
                   key={t.key}
                   type="button"
                   onClick={() => { setStatus(t.key); setPage(1); }}
-                  className={`flex h-full items-center gap-[7px] border-b-2 text-xs transition-colors ${
+                  className={`flex h-full shrink-0 items-center gap-[7px] border-b-2 whitespace-nowrap text-xs transition-colors ${
                     active ? 'border-brand font-semibold text-brand' : 'border-transparent text-ink-2 hover:text-ink'
                   }`}
                 >
@@ -189,7 +189,7 @@ export default function MyTasksPage({
               );
             })}
           </div>
-          <span className="text-[11px] text-ink-3">As of {todayLabel}</span>
+          <span className="hidden shrink-0 text-[11px] text-ink-3 sm:inline">As of {todayLabel}</span>
         </div>
 
         <div className="overflow-x-auto">

@@ -52,6 +52,11 @@ jobs:
           targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
       - run: npm ci
       - run: npx tauri android init
+      - name: Apply Studyplan Android icons
+        run: |
+          cp -r src-tauri/icons/android/* src-tauri/gen/android/app/src/main/res/
+          rm -f src-tauri/gen/android/app/src/main/res/drawable/ic_launcher_background.xml
+          rm -f src-tauri/gen/android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml
       - run: npx tauri android build --apk --debug
       - name: Prepare APK artifact
         run: |
