@@ -39,13 +39,15 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
       - name: Configure Android SDK & NDK
         run: |
           SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           NDK_DIR="${ANDROID_NDK_LATEST_HOME:-$(ls -d "$SDK_DIR/ndk"/* 2>/dev/null | sort -V | tail -n 1)}"
           echo "ANDROID_HOME=$SDK_DIR" >> $GITHUB_ENV
           echo "NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
+          echo "ANDROID_NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
+          echo "Using SDK=$SDK_DIR NDK=$NDK_DIR"
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
