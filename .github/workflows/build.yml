@@ -1,0 +1,50 @@
+name: Build Studyplan (.exe & .apk)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci
+      - uses: tauri-apps/tauri-action@v0
+        with:
+          projectPath: .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studyplan-windows
+          path: src-tauri/target/release/bundle/**/*
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+      - run: npm ci
+      - run: npx tauri android init
+      - run: npx tauri android build --apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studyplan-android-apk
+          path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk

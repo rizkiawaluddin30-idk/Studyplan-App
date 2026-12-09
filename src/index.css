@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Design tokens extracted from the Figma file */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f7f8fa;
+  --color-sidebar: #fbfcfe;
+  --color-line: #e7eaf0;
+  --color-line-strong: #d2d7e2;
+  --color-ink: #202536;
+  --color-ink-2: #5e667a;
+  --color-ink-3: #6d7587;
+  --color-hover: #f3f4f8;
+  --color-track: #eceef5;
+
+  --color-brand: #5354d9;
+  --color-brand-600: #4445c4;
+  --color-brand-soft: #eeeefc;
+  --color-brand-line: #dcddf8;
+  --color-brand-muted: #c9caf3;
+
+  --color-high: #c5534b;
+  --color-high-bg: #fff0ed;
+  --color-medium: #9c701d;
+  --color-medium-bg: #fff7e5;
+  --color-low: #63738b;
+  --color-low-bg: #eef2f7;
+  --color-done: #288261;
+  --color-done-bg: #eaf6ef;
+  --color-remaining: #b6bece;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-canvas text-ink font-sans antialiased; }
+
+html.dark {
+  --color-canvas: #131620;
+  --color-sidebar: #181b28;
+  --color-line: #2a2f42;
+  --color-line-strong: #363c54;
+  --color-ink: #f1f3f9;
+  --color-ink-2: #b4bcd0;
+  --color-ink-3: #8790a8;
+  --color-hover: #23283a;
+  --color-track: #262b3d;
+  --color-brand-soft: #26274d;
+  --color-brand-line: #3d3f7a;
+}
+
+html.dark .bg-white { background-color: #1c2030; }
+html.dark select option { background-color: #1c2030; color: #f1f3f9; }

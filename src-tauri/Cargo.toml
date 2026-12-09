@@ -1,0 +1,19 @@
+[package]
+name = "studyplanapp"
+version = "1.0.0"
+description = "Studyplan - Local-first academic task prioritization"
+authors = ["Rizki Awaluddin"]
+edition = "2021"
+
+[lib]
+name = "studyplanapp_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
