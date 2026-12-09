@@ -50,7 +50,7 @@ jobs:
           echo "Using SDK=$SDK_DIR NDK=$NDK_DIR"
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+          targets: aarch64-linux-android
       - run: npm ci
       - run: npx tauri android init
       - name: Apply Studyplan Android icons
@@ -58,12 +58,17 @@ jobs:
           cp -r src-tauri/icons/android/* src-tauri/gen/android/app/src/main/res/
           rm -f src-tauri/gen/android/app/src/main/res/drawable/ic_launcher_background.xml
           rm -f src-tauri/gen/android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml
-      - run: npx tauri android build --apk --debug
-      - name: Prepare APK artifact
+      - run: npx tauri android build --apk --target aarch64
+      - name: Sign & Prepare APK artifact
         run: |
           mkdir -p release-apk
           APK_PATH=$(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" | head -n 1)
-          cp "$APK_PATH" release-apk/Studyplan_android.apk
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools"/* | sort -V | tail -n 1)
+          keytool -genkey -v -keystore release.keystore -alias studyplan -keyalg RSA -keysize 2048 -validity 10000 -storepass studyplan123 -keypass studyplan123 -dname "CN=Studyplan,O=Studyplan,C=ID"
+          "$BUILD_TOOLS/zipalign" -f -p 4 "$APK_PATH" release-apk/aligned.apk
+          "$BUILD_TOOLS/apksigner" sign --ks release.keystore --ks-pass pass:studyplan123 --key-pass pass:studyplan123 --out release-apk/Studyplan_android.apk release-apk/aligned.apk
+          rm -f release-apk/aligned.apk release-apk/Studyplan_android.apk.idsig release.keystore
+          ls -lh release-apk/Studyplan_android.apk
       - uses: actions/upload-artifact@v4
         with:
           name: studyplan-android-apk
